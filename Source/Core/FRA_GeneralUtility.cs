@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Verse;
 
@@ -9,14 +10,14 @@ namespace FamilyRelationsAdoption
         {
             try {
                 List<LifeStageAge> lifeStages = pawn.RaceProps.lifeStageAges; 
-                if (lifeStages[^1].def.defName.Contains("SZHumanSize"))
+                foreach (LifeStageAge stage in lifeStages)
                 {
-                    return lifeStages[^2].minAge; 
+                    if (stage.def.defName.ToLower().Contains("adult"))
+                    {
+                        return stage.minAge; 
+                    }
                 }
-                else
-                {
-                    return lifeStages[^1].minAge; 
-                }
+                return 18.0f; 
             }
             catch
             {
